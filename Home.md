@@ -14,22 +14,22 @@
 
 ### 1.1 Contexte
 
-Le projet consiste à transformer un modèle réduit de véhicule chenillé initialement inerte en un prototype robotisé et connecté. Le véhicule sera équipé de moteurs, d’une tourelle orientable et d’une caméra permettant à un utilisateur de le piloter et d’observer son environnement à distance.
+Le projet consiste à transformer un modèle réduit de véhicule chenillé initialement inerte en un prototype motorisé et connecté. Le véhicule sera équipé de moteurs (un par chenille), d’une tourelle orientable (également à l'aide d'un moteur) et d’une caméra permettant à un utilisateur de le piloter et d’observer son environnement à distance.
 
-Le contrôle du véhicule sera réalisé depuis une application. Celle-ci devra permettre de commander les déplacements, d’orienter la tourelle et de visualiser le flux vidéo transmis par la caméra embarquée.
+Le contrôle du véhicule sera réalisé depuis une application web. Celle-ci devra permettre de commander les déplacements, d’orienter la tourelle et de visualiser le flux vidéo transmis par la caméra embarquée.
 
 Le projet intégrera également une fonctionnalité de traitement d’image. L’utilisateur pourra sélectionner manuellement un objet dans le flux vidéo. Le système devra ensuite analyser la position de cet objet et orienter automatiquement la tourelle afin de maintenir l’objet au centre de l’image.
 
-Le projet mobilisera plusieurs domaines :
+Le projet mobilisera plusieurs domaines traités lors des nombreux cours de ce cursus:
 
-- électronique et alimentation ;
-- programmation embarquée ;
-- communication réseau ;
-- développement d’application ;
-- transmission vidéo ;
-- traitement d’image ;
-- commande de moteurs ;
-- tests et documentation.
+- électronique et alimentation => cours d'électronique/électricité
+- programmation embarquée => cours d'électronique
+- communication réseau => cours de réseau/admin
+- développement web => cours de développement
+- transmission vidéo => traitement de signal
+- traitement d’image => cours de traitement d'image
+- commande de moteurs => cours d'électronique
+- tests et documentation => vu lors de ce cursus dans le cadre des nombreux projets à effectuer
 
 ### 1.2 Problématique
 
