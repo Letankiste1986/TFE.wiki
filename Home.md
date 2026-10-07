@@ -5,8 +5,8 @@
 **Projet :** TFE  
 **Durée estimée :** environ 450 heures  
 **Porteur du projet :** Liam Gérard  
-**Client :** Corentin Mertens
-**Rapporteur :** [Nom du professeur]  
+**Client :** Corentin Mertens  
+**Rapporteur :**   
 **Date :** 09 octobre 2026
 
 ---
@@ -23,15 +23,12 @@ Le projet intégrera également une fonctionnalité de traitement d’image. L�
 
 Le projet mobilisera plusieurs domaines traités lors des nombreux cours de ce cursus:
 
-- électronique et alimentation => cours d'électronique/électricité
-- programmation embarquée => cours d'électronique
-- communication réseau => cours de réseau/admin
-- développement web => cours de développement
-- transmission vidéo => traitement de signal
-- traitement d’image => cours de traitement d'image
-- commande de moteurs => cours d'électronique
-- tests et documentation => vu lors de ce cursus dans le cadre des nombreux projets à effectuer
-
+- cours d'électronique : électronique et alimentation, programmation embarquée
+- cours de traitement de signal : traitement de l'image, transmission du flux vidéo 
+- cours de développement web : application et affichage du flux vidéo
+- cours de réseaux : sécurisation du flux vidéo
+- gestion de projet : documentation et l'organisation
+  
 ### 1.2 Problématique
 
 Comment concevoir et réaliser un véhicule chenillé miniature capable d’être piloté à distance depuis une application, de transmettre un flux vidéo en direct et de maintenir automatiquement un objet sélectionné au centre de l’image grâce au traitement d’image ?
@@ -40,14 +37,13 @@ Comment concevoir et réaliser un véhicule chenillé miniature capable d’êtr
 
 La finalité du projet est de produire un prototype fonctionnel, démontrable et documenté, permettant de valider l’intégration entre :
 
-- un système mécanique motorisé ;
-- une architecture électronique ;
-- un système embarqué ;
-- une application de contrôle ;
-- un flux vidéo ;
-- un algorithme de suivi d’objet.
+- un système mécanique motorisé 
+- une architecture électronique 
+- un système embarqué 
+- une application de contrôle 
+- un flux vidéo 
+- un algorithme de suivi d’objet
 
-Le projet aura une vocation expérimentale et pédagogique. Il ne s’agit pas de reproduire un système militaire réel, mais de réaliser une plateforme miniature d’observation et de contrôle à distance.
 
 ---
 
@@ -61,603 +57,170 @@ Concevoir et réaliser un véhicule chenillé miniature connecté, pilotable dep
 
 Le projet devra permettre de :
 
-- motoriser un modèle réduit de véhicule chenillé ;
-- contrôler séparément les deux chenilles ;
-- assurer les déplacements vers l’avant et l’arrière ;
-- réaliser des rotations sur place ;
-- motoriser l’orientation horizontale de la tourelle ;
-- intégrer une caméra dans la tourelle ;
-- transmettre un flux vidéo vers une application ;
-- développer une interface de commande simple et intuitive ;
-- assurer la communication entre l’application, le véhicule et ses différents composants ;
-- permettre à l’utilisateur de sélectionner manuellement un objet dans l’image ;
-- suivre automatiquement la position de l’objet sélectionné ;
-- orienter la tourelle afin de conserver cet objet au centre de l’image ;
-- documenter et tester le fonctionnement du système.
+- motoriser un modèle réduit de véhicule chenillé 
+- contrôler séparément les deux chenilles 
+- assurer les déplacements vers l’avant et l’arrière 
+- réaliser des rotations sur place 
+- motoriser l’orientation horizontale de la tourelle 
+- intégrer une caméra dans la tourelle 
+- transmettre un flux vidéo vers une application 
+- développer une interface de commande simple et intuitive 
+- assurer la communication entre l’application, le véhicule et ses différents composants 
+- permettre à l’utilisateur de sélectionner manuellement un objet dans l’image 
+- suivre automatiquement la position de l’objet sélectionné 
+- orienter la tourelle afin de conserver cet objet au centre de l’image 
+- documenter et tester le fonctionnement du système
 
 ---
 
-## 3. Périmètre fonctionnel
+# 3. Liste des fonctionnalités attendues
 
-Le projet est divisé en fonctionnalités obligatoires et secondaires. Les fonctionnalités obligatoires constituent le périmètre minimal de réussite du TFE. Les fonctionnalités secondaires pourront être ajoutées si le temps disponible et la stabilité du prototype le permettent.
+Les fonctionnalités sont classées selon la méthode **MoSCoW** :
 
-### 3.1 Fonctionnalités obligatoires
-
-#### F01 – Motorisation du véhicule
-
-Le modèle réduit devra être transformé en véhicule motorisé. La motorisation devra être suffisamment puissante pour déplacer le véhicule sur une surface de test adaptée.
-
-**Critères d’acceptation :**
-
-- le véhicule peut démarrer et s’arrêter de manière contrôlée ;
-- les moteurs sont fixés correctement ;
-- les composants électriques sont protégés ;
-- le véhicule peut se déplacer sans alimentation externe fixe.
-
-#### F02 – Commande indépendante des chenilles
-
-Les deux chenilles devront être commandées indépendamment afin de permettre :
-
-- le déplacement vers l’avant ;
-- le déplacement vers l’arrière ;
-- les virages ;
-- la rotation sur place.
-
-**Critères d’acceptation :**
-
-- chaque chenille peut recevoir une consigne de vitesse et de direction ;
-- le véhicule peut tourner à gauche et à droite ;
-- le véhicule peut effectuer une rotation sur place ;
-- les commandes sont transmises sans inversion imprévue.
-
-#### F03 – Système d’alimentation
-
-Un système d’alimentation adapté devra être conçu pour les moteurs, les servomoteurs, la caméra et les composants informatiques.
-
-Le système devra tenir compte :
-
-- de la tension nécessaire à chaque composant ;
-- du courant consommé en fonctionnement normal ;
-- des pointes de courant au démarrage ;
-- de l’autonomie ;
-- de la protection contre les courts-circuits ;
-- de la séparation entre puissance moteur et logique électronique.
-
-**Critères d’acceptation :**
-
-- les composants reçoivent une tension appropriée ;
-- aucun redémarrage intempestif n’est provoqué par les moteurs ;
-- la batterie est protégée par un interrupteur et un fusible adaptés ;
-- l’autonomie est mesurée et documentée.
-
-#### F04 – Orientation de la tourelle
-
-La tourelle devra pouvoir être orientée horizontalement au moyen d’un moteur ou d’un servomoteur.
-
-**Critères d’acceptation :**
-
-- l’utilisateur peut orienter la tourelle depuis l’application ;
-- la tourelle s’arrête lorsque la commande s’arrête ;
-- des limites mécaniques ou logicielles évitent d’endommager les câbles ;
-- la tourelle reste stable pendant le fonctionnement.
-
-#### F05 – Intégration de la caméra
-
-Une caméra devra être installée dans la tourelle. Elle devra fournir une image exploitable pour l’utilisateur et pour le traitement d’image.
-
-**Critères d’acceptation :**
-
-- la caméra est fixée solidement ;
-- l’image est suffisamment nette pour sélectionner un objet ;
-- la caméra suit l’orientation de la tourelle ;
-- l’image peut être consultée depuis l’application.
-
-#### F06 – Transmission vidéo
-
-Le flux vidéo de la caméra devra être transmis vers l’application à travers le réseau.
-
-Les paramètres suivants devront être étudiés :
-
-- résolution ;
-- fréquence d’image ;
-- latence ;
-- stabilité ;
-- consommation de bande passante.
-
-**Critères d’acceptation :**
-
-- l’application affiche le flux vidéo ;
-- le flux reste exploitable pendant les déplacements ;
-- la latence est mesurée ;
-- un message d’erreur est affiché en cas de perte du flux.
-
-La solution technique pourra utiliser un flux MJPEG, H.264, RTSP ou WebRTC selon les contraintes du matériel et de l’application.
-
-#### F07 – Application de commande
-
-Une application devra permettre à l’utilisateur de contrôler le véhicule et de visualiser les images de la caméra.
-
-L’interface devra au minimum contenir :
-
-- une commande de déplacement ;
-- une commande d’orientation de la tourelle ;
-- la visualisation du flux vidéo ;
-- un indicateur de connexion ;
-- un bouton d’arrêt ;
-- l’état du mode de fonctionnement.
-
-**Critères d’acceptation :**
-
-- l’interface est compréhensible sans explication détaillée ;
-- les commandes sont accessibles rapidement ;
-- le bouton d’arrêt est clairement identifiable ;
-- les erreurs réseau sont signalées à l’utilisateur ;
-- l’application ne transmet pas de commandes incohérentes.
-
-#### F08 – Communication entre les composants
-
-Le système devra assurer la communication entre :
-
-- l’application ;
-- l’ordinateur ou contrôleur embarqué ;
-- le microcontrôleur ;
-- les moteurs ;
-- la tourelle ;
-- la caméra ;
-- les éventuels capteurs.
-
-Un protocole de communication documenté devra être défini. Il pourra utiliser, selon l’architecture choisie :
-
-- WebSocket ;
-- HTTP ;
-- MQTT ;
-- UART ;
-- I2C ;
-- PWM ;
-- un format de messages JSON.
-
-**Critères d’acceptation :**
-
-- les commandes sont correctement interprétées ;
-- les messages invalides sont rejetés ;
-- le système détecte une perte de communication ;
-- l’état de connexion est visible dans l’application ;
-- les messages importants peuvent être journalisés.
-
-#### F09 – Sélection manuelle d’un objet
-
-L’utilisateur devra pouvoir sélectionner un objet dans le flux vidéo, par exemple en dessinant une zone rectangulaire autour de celui-ci.
-
-**Critères d’acceptation :**
-
-- l’utilisateur peut sélectionner une zone visible ;
-- la zone sélectionnée est affichée ;
-- la sélection peut être annulée ;
-- un message informe l’utilisateur du démarrage du suivi ;
-- une nouvelle sélection peut remplacer l’ancienne.
-
-#### F10 – Suivi automatique de l’objet
-
-Le système devra suivre la position de l’objet sélectionné dans les images successives.
-
-Un algorithme de suivi d’objet basé sur OpenCV pourra être utilisé, par exemple CSRT, KCF ou MOSSE.
-
-**Critères d’acceptation :**
-
-- la position de l’objet est mise à jour au cours du temps ;
-- la zone suivie est affichée sur le flux vidéo ;
-- le système indique si le suivi est actif ;
-- le système détecte une perte probable de l’objet ;
-- l’utilisateur peut arrêter manuellement le suivi.
-
-#### F11 – Orientation automatique de la tourelle
-
-La tourelle devra être orientée automatiquement en fonction de la position de l’objet dans l’image.
-
-Le système devra comparer :
-
-- le centre de l’image ;
-- le centre de la zone suivie.
-
-L’écart horizontal permettra de déterminer le sens de rotation de la tourelle. Une zone morte devra être prévue afin d’éviter les oscillations lorsque l’objet est proche du centre.
-
-**Critères d’acceptation :**
-
-- la tourelle tourne du côté correspondant à la position de l’objet ;
-- la tourelle ralentit lorsque l’objet approche du centre ;
-- la tourelle s’arrête lorsque l’objet est suffisamment centré ;
-- les limites mécaniques sont respectées ;
-- la tourelle s’arrête si l’objet est perdu.
-
-### 3.2 Fonctionnalités secondaires
-
-Les fonctionnalités suivantes ne seront réalisées qu’après validation complète des fonctionnalités obligatoires.
-
-#### S01 – Son
-
-Ajouter un système sonore permettant de reproduire un bruit de moteur, un son de démarrage ou un signal d’état.
-
-Le système pourrait comprendre :
-
-- un haut-parleur ;
-- un amplificateur ;
-- un module audio ;
-- des fichiers sonores stockés localement ;
-- une commande depuis l’application.
-
-Le son devra rester désactivable et ne devra pas empêcher le fonctionnement principal du véhicule.
-
-#### S02 – Effet de fumée
-
-Ajouter un effet visuel de fumée à vocation décorative et démonstrative.
-
-Cette fonctionnalité devra utiliser un système basse température et adapté à une utilisation miniature. Elle devra être isolée des composants électroniques et ne devra pas produire de flamme, de chaleur excessive ou de liquide susceptible d’endommager le véhicule.
-
-**Conditions :**
-
-- utilisation uniquement dans un environnement contrôlé ;
-- réservoir et alimentation séparés ;
-- protection contre les fuites ;
-- arrêt indépendant ;
-- validation par l’encadrant avant intégration.
-
-La fumée est une fonctionnalité esthétique et ne doit pas être présentée comme un dispositif opérationnel. Elle pourra être supprimée si elle compromet la sécurité, l’autonomie ou la fiabilité du prototype.
-
-#### S03 – Télémétrie
-
-Afficher dans l’application :
-
-- le niveau de batterie ;
-- la température de l’électronique ;
-- l’état de la connexion ;
-- le mode actuel ;
-- l’état du suivi ;
-- la durée de fonctionnement.
-
-#### S04 – Sécurité réseau
-
-Ajouter une authentification et une communication sécurisée.
-
-#### S05 – Orientation verticale de la caméra
-
-Ajouter un second axe motorisé permettant d’incliner la caméra verticalement. Cette fonctionnalité est intéressante, mais elle pourra être exclue du périmètre principal afin de limiter les risques mécaniques.
-
-#### S06 – Enregistrement vidéo
-
-Permettre l’enregistrement d’images ou de séquences vidéo pour analyser les performances du suivi et documenter les essais.
+- **Must** : fonctionnalité indispensable à la réussite du projet ;
+- **Should** : fonctionnalité importante, mais pouvant être reportée ;
+- **Could** : fonctionnalité optionnelle réalisée si le temps le permet ;
+- **Won’t** : fonctionnalité exclue du périmètre actuel.
 
 ---
 
-## 4. Fonctionnalités exclues
+## 3.1 Véhicule et électronique
 
-Les éléments suivants ne font pas partie du périmètre prévu :
+| Priorité | Fonctionnalité |
+|---|---|
+| Must | Motoriser un modèle réduit de véhicule chenillé. |
+| Must | Permettre le déplacement indépendant des deux chenilles. |
+| Must | Permettre les déplacements vers l’avant et l’arrière. |
+| Must | Permettre les rotations sur place. |
+| Must | Concevoir un système d’alimentation adapté aux moteurs et aux composants électroniques. |
+| Must | Prévoir un arrêt des moteurs en cas de perte de communication. |
+| Should | Mesurer la consommation électrique du véhicule. |
+| Should | Ajouter des encodeurs afin d’obtenir des informations sur la rotation des moteurs. |
 
-- système de tir ou de lancement de projectile ;
-- usage offensif ou militaire ;
-- conduite autonome complète ;
-- reconnaissance faciale ;
-- surveillance de personnes ;
-- contrôle public sur Internet sans sécurisation ;
-- cartographie avancée ;
-- reconnaissance universelle de tous les objets ;
-- suivi garanti en cas d’occultation complète de l’objet.
 
-Le système est conçu comme un prototype pédagogique de robotique et d’observation.
+## 3.2 Tourelle et caméra
 
----
+| Priorité | Fonctionnalité |
+|---|---|
+| Must | Motoriser l’orientation horizontale de la tourelle. |
+| Must | Intégrer une caméra dans la tourelle. |
+| Must | Permettre la commande manuelle de la tourelle. |
+| Must | Orienter automatiquement la tourelle pendant le suivi d’objet. |
+| Should | Prévoir des limites de rotation afin de protéger les câbles et les composants. |
 
-## 5. Architecture envisagée
-
-### 5.1 Architecture générale
-
-```text
-Application mobile
-        │
-        │ Wi-Fi / WebSocket / flux vidéo
-        │
-Ordinateur embarqué
-        ├── serveur de communication
-        ├── traitement vidéo
-        ├── suivi d’objet
-        └── logique de commande
-                │
-                │ UART, Wi-Fi ou USB
-                │
-Microcontrôleur
-        ├── commande des moteurs
-        ├── commande de la tourelle
-        ├── lecture des capteurs
-        └── arrêt de sécurité
-```
-
-### 5.2 Composants envisagés
-
-- châssis chenillé miniature ;
-- deux moteurs à courant continu avec réducteurs ;
-- contrôleur double moteur ;
-- microcontrôleur, par exemple ESP32 ;
-- Raspberry Pi ou ordinateur embarqué équivalent ;
-- caméra compatible ;
-- servomoteur ou moteur pour la tourelle ;
-- batterie rechargeable ;
-- convertisseurs de tension ;
-- capteur de tension ;
-- bouton d’arrêt d’urgence ;
-- fusible ;
-- boîtier de protection ;
-- haut-parleur et module audio en option ;
-- module de fumée basse température en option.
-
-Le choix définitif des composants dépendra des essais de courant, de la masse du véhicule, de la puissance nécessaire et du budget disponible.
 
 ---
 
-## 6. Contraintes techniques
+## 3.3 Application et interface de commande
 
-### 6.1 Contraintes fonctionnelles
+| Priorité | Fonctionnalité |
+|---|---|
+| Must | Développer une application de contrôle. |
+| Must | Afficher une interface de déplacement du véhicule. |
+| Must | Afficher une interface de commande de la tourelle. |
+| Must | Afficher le flux vidéo de la caméra. |
+| Must | Afficher l’état de la connexion. |
+| Must | Permettre l’activation et l’arrêt du suivi d’objet. |
+| Must | Prévoir un bouton d’arrêt facilement accessible. |
+| Should | Afficher le niveau de batterie. |
+| Should | Ajouter un mode de commande manuel et un mode de suivi. |
+| Could | Ajouter la compatibilité avec une manette Bluetooth. |
 
-- Le véhicule doit pouvoir être piloté par une seule personne.
-- Les commandes doivent être compréhensibles.
-- Le système doit fonctionner sur une surface de test définie.
-- L’application doit signaler les erreurs importantes.
-- Le suivi automatique doit pouvoir être désactivé.
-- Le système doit s’arrêter en cas de perte de communication.
 
-### 6.2 Contraintes de sécurité
+---
 
-- Un bouton d’arrêt physique doit être présent.
-- Les moteurs doivent être arrêtés en cas de perte de connexion.
-- Les commandes reçues doivent être vérifiées.
-- Les valeurs de vitesse et d’angle doivent être limitées.
-- Le véhicule ne doit pas démarrer automatiquement après un redémarrage.
-- Les câbles doivent être protégés contre l’arrachement et les parties mobiles.
-- La batterie doit être protégée contre les courts-circuits.
-- Le système de fumée optionnel doit être isolé et désactivable.
+## 3.4 Communication et transmission vidéo
 
-### 6.3 Contraintes de performance
+| Priorité | Fonctionnalité |
+|---|---|
+| Must | Assurer la communication entre l’application et le véhicule. |
+| Must | Assurer la communication entre l’ordinateur embarqué et le microcontrôleur. |
+| Must | Transmettre le flux vidéo vers l’application. |
+| Must | Définir et documenter un protocole de communication. |
+| Must | Vérifier les commandes reçues avant leur exécution. |
+| Must | Détecter une perte de communication. |
+| Must | Arrêter les moteurs en cas de perte de communication. |
+| Should | Ajouter une authentification. |
+| Should | Sécuriser les échanges réseau. |
+| Should | Journaliser les erreurs et les événements importants. |
+| Could | Utiliser WebRTC afin de réduire la latence vidéo. |
 
-Les valeurs définitives seront définies après les premiers essais. Les objectifs indicatifs sont :
+### Objectifs indicatifs
 
-| Paramètre | Objectif indicatif |
+| Paramètre | Objectif |
 |---|---:|
-| Résolution vidéo minimale | 640 × 480 pixels |
-| Fréquence vidéo souhaitée | 15 images/s ou plus |
-| Latence de commande souhaitée | inférieure à 300 ms |
-| Temps de réaction à une perte de connexion | inférieur à 2 s |
-| Durée de fonctionnement | à mesurer et documenter |
-| Nombre d’objets suivis | 1 objet |
-| Mode de suivi | sélection manuelle |
-| Zone de centrage | définie autour du centre de l’image |
+| Résolution minimale | 640 × 480 pixels |
+| Fréquence vidéo souhaitée | 15 images par seconde ou plus |
+| Latence de commande souhaitée | Moins de 300 ms |
+| Réaction à une perte de communication | Moins de 2 secondes |
+| Fonctionnement simultané | Commande et vidéo disponibles ensemble |
 
-Ces valeurs pourront être ajustées en fonction du matériel et devront être justifiées dans le rapport.
+Ces valeurs seront mesurées et pourront être ajustées selon le matériel choisi.
 
 ---
 
-## 7. Scénarios d’utilisation
+## 3.5 Traitement d’image et suivi d’objet
 
-### Scénario 1 – Démarrage
-
-1. L’utilisateur met le véhicule sous tension.
-2. Le système démarre sans activer les moteurs.
-3. L’application établit la connexion.
-4. L’application affiche l’état du véhicule.
-5. Le véhicule devient disponible pour le pilotage.
-
-### Scénario 2 – Déplacement manuel
-
-1. L’utilisateur ouvre l’écran de pilotage.
-2. Il commande les deux chenilles.
-3. Le véhicule avance, recule ou tourne.
-4. L’utilisateur relâche la commande.
-5. Le véhicule s’arrête.
-
-### Scénario 3 – Orientation manuelle
-
-1. L’utilisateur affiche le flux vidéo.
-2. Il commande l’orientation horizontale de la tourelle.
-3. La caméra se déplace dans la direction demandée.
-4. La tourelle s’arrête lorsque la commande cesse.
-5. Les limites de rotation sont respectées.
-
-### Scénario 4 – Sélection d’un objet
-
-1. L’utilisateur affiche le flux vidéo.
-2. Il sélectionne un objet visible.
-3. Une zone est dessinée autour de l’objet.
-4. Le système initialise le tracker.
-5. L’application indique que le suivi est actif.
-
-### Scénario 5 – Suivi automatique
-
-1. Le véhicule se déplace.
-2. Le tracker met à jour la position de l’objet.
-3. Le système calcule l’écart entre l’objet et le centre de l’image.
-4. La tourelle tourne pour corriger cet écart.
-5. La tourelle s’arrête lorsque l’objet est suffisamment centré.
-
-### Scénario 6 – Perte de l’objet
-
-1. L’objet est masqué ou sort du champ de vision.
-2. Le tracker indique une perte ou une confiance insuffisante.
-3. La tourelle arrête son mouvement automatique.
-4. L’application affiche un avertissement.
-5. L’utilisateur peut arrêter le suivi ou sélectionner un nouvel objet.
-
-### Scénario 7 – Perte de communication
-
-1. La connexion entre l’application et le véhicule est interrompue.
-2. Le véhicule détecte l’absence de commandes.
-3. Les moteurs sont arrêtés automatiquement.
-4. La tourelle cesse son mouvement automatique.
-5. L’application informe l’utilisateur de la perte de connexion.
+| Priorité | Fonctionnalité |
+|---|---|
+| Must | Permettre à l’utilisateur de sélectionner manuellement un objet dans l’image. |
+| Must | Afficher la zone sélectionnée. |
+| Must | Suivre la position de l’objet dans le flux vidéo. |
+| Must | Afficher la zone suivie sur la vidéo. |
+| Must | Détecter une perte probable de l’objet. |
+| Must | Orienter la tourelle afin de conserver l’objet proche du centre de l’image. |
+| Must | Permettre l’arrêt manuel du suivi. |
+| Should | Lisser la position de l’objet afin de limiter les mouvements brusques. |
+| Should | Comparer plusieurs algorithmes de suivi. |
+| Could | Réacquérir automatiquement l’objet après une perte temporaire. |
+| Could | Détecter automatiquement certaines catégories d’objets. |
+| Could | Suivre plusieurs objets. |
 
 ---
 
-## 8. Critères de réussite
+## 3.6 Documentation, sécurité et maintenance
 
-Le projet sera considéré comme réussi si les conditions suivantes sont remplies.
-
-### 8.1 Niveau obligatoire
-
-- le véhicule se déplace de manière contrôlée ;
-- les deux chenilles sont commandées indépendamment ;
-- la tourelle peut être orientée horizontalement ;
-- la caméra transmet un flux vidéo vers l’application ;
-- l’application permet le contrôle du véhicule ;
-- la communication entre les composants est fonctionnelle ;
-- un objet peut être sélectionné manuellement ;
-- l’objet sélectionné peut être suivi dans le flux vidéo ;
-- la tourelle peut corriger sa position pour maintenir l’objet proche du centre ;
-- le système s’arrête en cas de perte de communication ;
-- l’ensemble est présenté avec une documentation technique.
-
-### 8.2 Niveau secondaire
-
-- le son est intégré ;
-- l’effet de fumée est intégré en toute sécurité ;
-- les données de télémétrie sont affichées ;
-- la communication est authentifiée et chiffrée ;
-- la caméra dispose d’un second axe vertical ;
-- des séquences vidéo peuvent être enregistrées.
+| Priorité | Fonctionnalité |
+|---|---|
+| Must | Documenter l’architecture matérielle et logicielle. |
+| Must | Documenter le protocole de communication. |
+| Must | Organiser le code dans une structure claire. |
+| Must | Documenter les tests et les résultats obtenus. |
+| Must | Prendre en compte la sécurité électrique et logicielle. |
+| Must | Prévoir une démonstration du prototype. |
+| Should | Vérifier la compatibilité avec plusieurs appareils ou navigateurs. |
+| Should | Ajouter une authentification. |
+| Could | Ajouter une page de statistiques d’utilisation. |
 
 ---
 
-## 9. Méthode de validation
+## 3.7 Fonctionnalités décoratives
 
-Les tests seront réalisés progressivement.
+| Priorité | Fonctionnalité |
+|---|---|
+| Could | Ajouter un système sonore. |
+| Could | Ajouter un effet de fumée décoratif. |
 
-### 9.1 Tests électroniques
+### Son
 
-- vérification des tensions ;
-- mesure du courant des moteurs ;
-- test de chaque moteur indépendamment ;
-- test des servomoteurs ;
-- test de l’alimentation sous charge ;
-- test du bouton d’arrêt.
+Le système sonore pourrait reproduire :
 
-### 9.2 Tests logiciels
+- un bruit de moteur ;
+- un son de démarrage ;
+- un signal d’avertissement ;
+- un son indiquant la perte de connexion.
 
-- test de connexion ;
-- test de transmission des commandes ;
-- test de validation des messages ;
-- test de reconnexion ;
-- test de l’arrêt automatique ;
-- test du traitement des erreurs.
+Le son devra pouvoir être désactivé et ne devra pas empêcher le fonctionnement principal du véhicule.
 
-### 9.3 Tests vidéo
+### Fumée
 
-- vérification de la résolution ;
-- mesure de la fréquence d’image ;
-- mesure de la latence ;
-- test de stabilité ;
-- test avec plusieurs conditions d’éclairage.
+L’effet de fumée sera uniquement décoratif. Il devra :
 
-### 9.4 Tests de suivi
+- utiliser un système basse température ;
+- être isolé des composants électroniques ;
+- disposer d’un arrêt indépendant ;
+- être protégé contre les fuites ;
 
-Le suivi sera testé avec :
-
-- un objet immobile ;
-- un objet se déplaçant lentement ;
-- un déplacement du châssis ;
-- différents arrière-plans ;
-- plusieurs conditions d’éclairage ;
-- une occultation partielle ;
-- une perte complète de l’objet.
-
-Les résultats pourront être évalués avec :
-
-- taux de suivi réussi ;
-- durée moyenne avant perte ;
-- erreur moyenne par rapport au centre ;
-- temps de réaction de la tourelle ;
-- nombre d’oscillations ;
-- fréquence des réinitialisations manuelles.
+Cette fonctionnalité pourra être supprimée si elle présente un risque pour le matériel, l’utilisateur ou l’autonomie.
 
 ---
-
-## 10. Livrables attendus
-
-Les livrables du projet seront :
-
-- le prototype physique du véhicule ;
-- l’application de commande ;
-- le code du système embarqué ;
-- le code du traitement d’image ;
-- le protocole de communication documenté ;
-- les schémas électroniques ;
-- le schéma d’architecture logicielle ;
-- les fichiers de configuration ;
-- le rapport de tests ;
-- le manuel d’installation ;
-- le manuel d’utilisation ;
-- le cahier des charges finalisé ;
-- le rapport de TFE ;
-- une démonstration du prototype.
-
----
-
-## 11. Planning indicatif
-
-| Phase | Contenu | Durée |
-|---|---|---:|
-| Analyse | Recherche, besoins, contraintes, risques | 25 h |
-| Cahier des charges | Spécifications, critères d’acceptation | 20 h |
-| Conception | Architecture matérielle et logicielle | 35 h |
-| Prototype électronique | Moteurs, alimentation, servos, capteurs | 55 h |
-| Système embarqué | Commandes, sécurité, communication bas niveau | 55 h |
-| Application | Interface, commandes, connexion, vidéo | 65 h |
-| Vidéo | Capture, transmission et affichage | 30 h |
-| Traitement d’image | Sélection, suivi, calcul de position | 45 h |
-| Pilotage automatique | Correction de position de la tourelle | 30 h |
-| Intégration mécanique | Fixation, câblage, boîtier, stabilité | 25 h |
-| Tests | Fonctionnels, performance, sécurité | 35 h |
-| Documentation | Rapport, manuels, schémas, présentation | 30 h |
-| **Total indicatif** |  | **450 h** |
-
-Les fonctionnalités secondaires, notamment le son et la fumée, seront développées uniquement après stabilisation des fonctionnalités obligatoires et si le planning le permet.
-
----
-
-## 12. Risques et mesures préventives
-
-| Risque | Impact | Mesure préventive |
-|---|---|---|
-| Moteurs trop faibles | Élevé | Mesurer le poids et le courant avant le choix définitif |
-| Batterie insuffisante | Élevé | Séparer les alimentations et mesurer l’autonomie |
-| Parasites électriques | Élevé | Utiliser des convertisseurs et condensateurs adaptés |
-| Latence vidéo trop importante | Élevé | Commencer avec une résolution réduite et mesurer la latence |
-| Suivi d’objet instable | Élevé | Commencer par un tracker avec sélection manuelle |
-| Perte de connexion | Élevé | Ajouter un watchdog et un arrêt automatique |
-| Vibrations de la caméra | Moyen | Utiliser un support rigide ou amorti |
-| Surchauffe | Moyen | Ajouter un boîtier ventilé et mesurer les températures |
-| Tourelle bloquée | Moyen | Ajouter des limites mécaniques et logicielles |
-| Retard du projet | Élevé | Définir une version minimale sans les options |
-| Fuite ou chaleur liée à la fumée | Élevé | Garder cette fonction optionnelle et isolée |
-
----
-
-## 13. Limites du projet
-
-Le suivi d’objet ne pourra pas être considéré comme infaillible. Il pourra perdre la cible dans les cas suivants :
-
-- occultation complète ;
-- changement important d’éclairage ;
-- déplacement très rapide ;
-- objet très similaire à l’arrière-plan ;
-- sortie du champ de vision ;
-- vibrations importantes ;
-- latence excessive du flux vidéo.
-
-Le système sera conçu pour suivre un seul objet sélectionné manuellement. La reconnaissance automatique de catégories d’objets et le suivi de plusieurs cibles ne font pas partie des fonctionnalités obligatoires.
-
-La première version pourra fonctionner uniquement sur un réseau local. Un contrôle depuis Internet ne sera envisagé que si le temps restant permet d’ajouter une sécurité suffisante.
-
----
-
-## 14. Conclusion
-
-Ce projet vise à réaliser un prototype pluridisciplinaire combinant modélisme, électronique, robotique, développement logiciel et traitement d’image.
-
-La réussite minimale repose sur la réalisation d’un véhicule chenillé motorisé, contrôlable depuis une application, équipé d’une caméra et capable de suivre un objet sélectionné manuellement. Les fonctionnalités de son, de fumée, de télémétrie avancée et de sécurisation renforcée seront ajoutées uniquement après validation du socle obligatoire.
-
-Le projet sera évalué non seulement sur le fonctionnement du prototype, mais également sur la qualité de son architecture, la fiabilité de ses communications, la sécurité de son comportement, la précision des tests et la qualité de sa documentation.
