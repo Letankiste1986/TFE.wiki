@@ -4,8 +4,9 @@
 **Version :** 1.0  
 **Projet :** TFE  
 **Durée estimée :** environ 450 heures  
-**Porteur du projet :** Liam Gérard 
-**Client / rapporteur :** [Nom du professeur]  
+**Porteur du projet :** Liam Gérard  
+**Client :** Corentin Mertens
+**Rapporteur :** [Nom du professeur]  
 **Date :** 09 octobre 2026
 
 ---
